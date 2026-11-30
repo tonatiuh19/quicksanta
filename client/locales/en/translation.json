@@ -934,13 +934,10 @@
     "kicker": "Pro exchange",
     "heading": "Unlock Pro for your workspace",
     "sub": "{{count}} people are in. Subscribe to Pro and we'll open the exchange and send every invitation.",
-    "title": "Pay {{price}} securely",
-    "lead": "One-time payment for “{{name}}”. No subscription.",
     "cardNumber": "Card number",
     "expiry": "Expiry",
     "cvc": "CVC",
     "cardHolder": "Card holder",
-    "pay": "Pay {{price}}",
     "paying": "Processing…",
     "paid": "Paid!",
     "trustEncrypted": "Encrypted by Stripe",
@@ -963,8 +960,8 @@
     "modalTitle": "Upgrade to Pro",
     "subTitle": "Pro · {{price}}/month",
     "subLead": "For the “{{name}}” workspace. Renews monthly, cancel anytime.",
-    "subscribe": "Subscribe · {{price}}/mo",
-    "subFine": "Billed monthly. Cancel anytime from Plan & billing; Pro stays on until the end of the paid month."
+    "subscribe": "Unwrap Pro · {{price}}/mo",
+    "renewalNote": "Monthly subscription: {{price}} renews each month until you cancel. Cancel anytime in Plan & billing."
   },
   "legal": {
     "privacy": "Privacy",
@@ -1189,5 +1186,13 @@
       "name": "Tell us your name.",
       "size": "Choose how many people."
     }
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "body": "Sorry about that. Reloading usually fixes it; your data is safe.",
+    "updatedTitle": "QuickSanta was just updated",
+    "updatedBody": "A new version is live. Reload to keep going; nothing you saved is lost.",
+    "reload": "Reload",
+    "home": "Go to home"
   }
 }

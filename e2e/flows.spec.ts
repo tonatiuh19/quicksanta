@@ -112,10 +112,10 @@ test("upgrade workspace to Pro ($8.90/month) from the banner: declined card, the
   await fillCard(page, "4000 0000 0000 0002");
   await expect(dialog.locator(".qs-cc.is-ready")).toBeVisible(); // 3D card glows when complete
   await page.screenshot({ path: `${SHOTS}/03-checkout.png` });
-  await dialog.getByRole("button", { name: /subscribe · \$8\.90\/mo/i }).click();
+  await dialog.getByRole("button", { name: /unwrap pro · \$8\.90\/mo/i }).click();
   await expect(dialog.getByRole("alert")).toContainText(/declined/i);
   await fillCard(page, "4242 4242 4242 4242");
-  await dialog.getByRole("button", { name: /subscribe · \$8\.90\/mo/i }).click();
+  await dialog.getByRole("button", { name: /unwrap pro · \$8\.90\/mo/i }).click();
   await expect(page.getByText(/You're on Pro/)).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/Pro workspace · up to 100 people/)).toBeVisible();
 });
@@ -142,10 +142,10 @@ test("wizard (Pro) on a new workspace: 25 people forces Pro, 3-D Secure fails th
   expect(row[0].status).toBe("pending_payment");
 
   await fillCard(page, "4000 0025 0000 3155");
-  await page.getByRole("button", { name: /subscribe · \$8\.90\/mo/i }).click();
+  await page.getByRole("button", { name: /unwrap pro · \$8\.90\/mo/i }).click();
   await answer3ds(page, "fail");
   await expect(page.locator(".qs-checkout .qs-error")).toBeVisible({ timeout: 30_000 });
-  await page.getByRole("button", { name: /subscribe · \$8\.90\/mo/i }).click();
+  await page.getByRole("button", { name: /unwrap pro · \$8\.90\/mo/i }).click();
   await answer3ds(page, "complete");
   await expect(page.getByText(/your exchange is live/i)).toBeVisible({ timeout: 30_000 });
   const [after] = (await pool.query("SELECT status, plan, paid_at FROM events WHERE id = ?", [proEventId])) as any;

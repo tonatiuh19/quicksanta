@@ -934,13 +934,10 @@
     "kicker": "Intercambio Pro",
     "heading": "Activa Pro para tu espacio",
     "sub": "Ya son {{count}} personas. Suscríbete a Pro y abriremos el intercambio y enviaremos todas las invitaciones.",
-    "title": "Paga {{price}} de forma segura",
-    "lead": "Pago único para “{{name}}”. Sin suscripción.",
     "cardNumber": "Número de tarjeta",
     "expiry": "Vencimiento",
     "cvc": "CVC",
     "cardHolder": "Titular",
-    "pay": "Pagar {{price}}",
     "paying": "Procesando…",
     "paid": "¡Pagado!",
     "trustEncrypted": "Cifrado por Stripe",
@@ -963,8 +960,8 @@
     "modalTitle": "Mejorar a Pro",
     "subTitle": "Pro · {{price}}/mes",
     "subLead": "Para el espacio “{{name}}”. Se renueva cada mes, cancela cuando quieras.",
-    "subscribe": "Suscribirme · {{price}}/mes",
-    "subFine": "Cobro mensual. Cancela cuando quieras desde Plan y facturación; Pro sigue activo hasta el fin del mes pagado."
+    "subscribe": "Desenvuelve Pro · {{price}}/mes",
+    "renewalNote": "Suscripción mensual: {{price}} se cobra cada mes hasta que la canceles. Cancela cuando quieras en Plan y facturación."
   },
   "legal": {
     "privacy": "Privacidad",
@@ -1189,5 +1186,13 @@
       "name": "Dinos tu nombre.",
       "size": "Elige cuántas personas."
     }
+  },
+  "crash": {
+    "title": "Algo salió mal",
+    "body": "Lo sentimos. Recargar suele resolverlo; tus datos están a salvo.",
+    "updatedTitle": "QuickSanta se acaba de actualizar",
+    "updatedBody": "Hay una versión nueva. Recarga para continuar; no se pierde nada de lo que guardaste.",
+    "reload": "Recargar",
+    "home": "Ir al inicio"
   }
 }

@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { loadStripe, type StripeElementStyle } from "@stripe/stripe-js";
 import { CardCvcElement, CardExpiryElement, CardNumberElement, Elements, useElements, useStripe } from "@stripe/react-stripe-js";
-import { CalendarClock, CheckCircle2, CreditCard, KeyRound, Loader2, Lock, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { CalendarClock, CheckCircle2, CreditCard, Gift, KeyRound, Loader2, Lock, Repeat, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { formatMoney } from "@shared/api";
 import { ErrorNote } from "@/components/kit";
 import { Button } from "@/components/ui/button";
@@ -182,11 +182,21 @@ function CardForm({ mode = "subscribe", amountCents, currency, label, payerName,
         ) : null}
         <ErrorNote error={error} />
 
-        <Button className="qs-btn-primary qs-pay-btn" disabled={!ready || phase !== "idle"} onClick={() => void submit()}>
-          {phase === "paying" ? <Loader2 className="spin" /> : phase === "done" ? <CheckCircle2 /> : <ShieldCheck />}
+        {/* Creative CTA, but the recurring charge is always stated right under it (card-network / Stripe / PROFECO). */}
+        <Button
+          className="qs-btn-primary qs-pay-btn"
+          disabled={!ready || phase !== "idle"}
+          onClick={() => void submit()}
+          aria-describedby={isUpdate ? undefined : "qs-renewal-note"}
+        >
+          {phase === "paying" ? <Loader2 className="spin" /> : phase === "done" ? <CheckCircle2 /> : isUpdate ? <ShieldCheck /> : <Gift />}
           {phase === "paying" ? t("checkout.paying") : phase === "done" ? t(isUpdate ? "billing.cardSaved" : "checkout.paid") : isUpdate ? t("billing.saveCard") : t("checkout.subscribe", { price })}
         </Button>
-        {!isUpdate ? <p className="qs-fine center">{t("checkout.subFine")}</p> : null}
+        {!isUpdate ? (
+          <p className="qs-renewal-note" id="qs-renewal-note">
+            <Repeat size={13} aria-hidden /> {t("checkout.renewalNote", { price })}
+          </p>
+        ) : null}
         <ul className="qs-checkout-trust">
           <li>
             <Lock size={13} aria-hidden /> {t("checkout.trustEncrypted")}

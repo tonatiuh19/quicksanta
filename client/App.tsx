@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { lazyImport } from "@/lib/chunkReload";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchEventTypes } from "@/store/slices/catalogSlice";
@@ -6,32 +7,33 @@ import Landing from "@/pages/public/Landing";
 import Login from "@/pages/auth/Login";
 
 // Route-level code splitting: public pages stay in the main chunk, portals load on demand.
-const Wizard = lazy(() => import("@/pages/public/Wizard"));
-const Legal = lazy(() => import("@/pages/public/Legal"));
-const Join = lazy(() => import("@/pages/public/Join"));
-const JoinCode = lazy(() => import("@/pages/public/JoinCode"));
-const AppLayout = lazy(() => import("@/pages/app/AppLayout"));
-const Dashboard = lazy(() => import("@/pages/app/Dashboard"));
-const Events = lazy(() => import("@/pages/app/Events"));
-const EventDetail = lazy(() => import("@/pages/app/EventDetail"));
-const MyEvents = lazy(() => import("@/pages/app/MyEvents"));
-const MyAssignment = lazy(() => import("@/pages/app/MyAssignment"));
-const Members = lazy(() => import("@/pages/app/Members"));
-const WorkspaceSettings = lazy(() => import("@/pages/app/WorkspaceSettings"));
-const Billing = lazy(() => import("@/pages/app/Billing"));
-const Profile = lazy(() => import("@/pages/app/Profile"));
-const AdminLayout = lazy(() => import("@/pages/admin/AdminLayout"));
-const Overview = lazy(() => import("@/pages/admin/Overview"));
-const Tenants = lazy(() => import("@/pages/admin/Tenants"));
-const Users = lazy(() => import("@/pages/admin/Users"));
-const AdminEvents = lazy(() => import("@/pages/admin/Events"));
-const Payments = lazy(() => import("@/pages/admin/Payments"));
-const Emails = lazy(() => import("@/pages/admin/Emails"));
-const Leads = lazy(() => import("@/pages/admin/Leads"));
-const EmailGallery = lazy(() => import("@/pages/admin/EmailGallery"));
-const Audit = lazy(() => import("@/pages/admin/Audit"));
-const Catalog = lazy(() => import("@/pages/admin/Catalog"));
-const AdminSettings = lazy(() => import("@/pages/admin/Settings"));
+// lazyImport: a chunk missing after a deploy (stale tab) reloads the page once instead of a blank screen.
+const Wizard = lazy(lazyImport(() => import("@/pages/public/Wizard")));
+const Legal = lazy(lazyImport(() => import("@/pages/public/Legal")));
+const Join = lazy(lazyImport(() => import("@/pages/public/Join")));
+const JoinCode = lazy(lazyImport(() => import("@/pages/public/JoinCode")));
+const AppLayout = lazy(lazyImport(() => import("@/pages/app/AppLayout")));
+const Dashboard = lazy(lazyImport(() => import("@/pages/app/Dashboard")));
+const Events = lazy(lazyImport(() => import("@/pages/app/Events")));
+const EventDetail = lazy(lazyImport(() => import("@/pages/app/EventDetail")));
+const MyEvents = lazy(lazyImport(() => import("@/pages/app/MyEvents")));
+const MyAssignment = lazy(lazyImport(() => import("@/pages/app/MyAssignment")));
+const Members = lazy(lazyImport(() => import("@/pages/app/Members")));
+const WorkspaceSettings = lazy(lazyImport(() => import("@/pages/app/WorkspaceSettings")));
+const Billing = lazy(lazyImport(() => import("@/pages/app/Billing")));
+const Profile = lazy(lazyImport(() => import("@/pages/app/Profile")));
+const AdminLayout = lazy(lazyImport(() => import("@/pages/admin/AdminLayout")));
+const Overview = lazy(lazyImport(() => import("@/pages/admin/Overview")));
+const Tenants = lazy(lazyImport(() => import("@/pages/admin/Tenants")));
+const Users = lazy(lazyImport(() => import("@/pages/admin/Users")));
+const AdminEvents = lazy(lazyImport(() => import("@/pages/admin/Events")));
+const Payments = lazy(lazyImport(() => import("@/pages/admin/Payments")));
+const Emails = lazy(lazyImport(() => import("@/pages/admin/Emails")));
+const Leads = lazy(lazyImport(() => import("@/pages/admin/Leads")));
+const EmailGallery = lazy(lazyImport(() => import("@/pages/admin/EmailGallery")));
+const Audit = lazy(lazyImport(() => import("@/pages/admin/Audit")));
+const Catalog = lazy(lazyImport(() => import("@/pages/admin/Catalog")));
+const AdminSettings = lazy(lazyImport(() => import("@/pages/admin/Settings")));
 
 export function AppRoutes() {
   const dispatch = useAppDispatch();

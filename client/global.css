@@ -5260,3 +5260,56 @@ form .qs-modal-actions {
     width: 100%;
   }
 }
+
+/* App-wide error screen (never a blank page) */
+.qs-crash {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--qs-cream);
+}
+.qs-crash-card {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  padding: 32px 24px;
+  background: #fff;
+  border: 1px solid var(--qs-line);
+  border-radius: 20px;
+  box-shadow: var(--qs-shadow);
+}
+.qs-crash-icon {
+  font-size: 40px;
+}
+.qs-crash h1 {
+  margin: 10px 0 8px;
+  font-size: 22px;
+}
+.qs-crash p {
+  margin: 0 0 20px;
+  color: var(--qs-slate);
+}
+.qs-crash-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Checkout: the recurring-charge disclosure under the pay button (compact, but always readable) */
+.qs-renewal-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--qs-slate);
+  text-align: center;
+}
+.qs-renewal-note svg {
+  flex: none;
+  margin-top: 2px;
+}

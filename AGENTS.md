@@ -93,6 +93,7 @@ git gate (main, synced, no secrets) → api-inline → typecheck → tests → p
 ## Frontend
 
 - `client/App.tsx` routes: `/`, `/login`, `/start`, `/join/:token`, `/app/*` (AppLayout), `/admin/*` (AdminLayout). Portals are lazy-loaded.
+- **Deploy skew (P0 lesson):** a tab opened before a deploy requests lazy chunks that no longer exist. Always lazy-load routes with `lazy(lazyImport(() => import(…)))` (`client/lib/chunkReload.ts`: reload once, 30s loop guard; `vite:preloadError` handled in `main.tsx`), keep `AppErrorBoundary` at the root (never a blank page), and keep `vercel.json` headers: `/assets/*` immutable, `index.html` `no-store`.
 - Shell: `client/components/portal/PortalShell.tsx` (nav items carry `section`, `perm`, `roles`).
 - Grids: `client/components/ServerGrid.tsx` → `client/components/ui/data-grid.tsx` (ported from optimum-credit).
 - Kit: `client/components/kit.tsx`; Modal / SideDrawer / OtpCodeInput ported from groundwork.

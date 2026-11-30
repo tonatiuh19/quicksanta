@@ -4,12 +4,18 @@ import { Provider } from "react-redux";
 import "./i18n";
 import "./global.css";
 import App from "./App";
+import AppErrorBoundary from "./components/AppErrorBoundary";
+import { installChunkReloadHandler } from "./lib/chunkReload";
 import { store } from "./store";
+
+installChunkReloadHandler();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Provider store={store}>
-      <App />
-    </Provider>
+    <AppErrorBoundary>
+      <Provider store={store}>
+        <App />
+      </Provider>
+    </AppErrorBoundary>
   </StrictMode>,
 );

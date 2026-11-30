@@ -45,6 +45,8 @@ Badges (`StatusBadge`): green = active/joined/open/sent, blue = drawn/organizer/
 
 `CheckoutCard`: Stripe split card fields (number / expiry / CVC, brand-styled iframes) beside a live 3D card that floats, shows the detected brand (Visa blue, Mastercard graphite, Amex teal, default QuickSanta red), flips to the back while the CVC is focused and glows gold when complete. Pay button shows the amount; success overlay with pop animation. Wizard review has a Free/Pro plan picker (Pro forced above the free limit); event pages show a gold "Upgrade to Pro" banner or a red "Payment pending" banner.
 
+- Pay button (card form, subscribe mode): **"Unwrap Pro · $8.90/mo"** with the lucide `Gift` icon — icons, never emojis. Directly under it, always: the renewal note (`.qs-renewal-note`, `Repeat` icon, 12.5px slate, linked via `aria-describedby`): "Monthly subscription: $8.90 renews each month until you cancel. Cancel anytime in Plan & billing." Never shrink, hide or move this note away from the button (card-network, Stripe and PROFECO recurring-billing disclosure). Card-update mode shows neither.
+
 ## Pro services + Create your own
 
 Service cards: Pro-only cards carry a red→gold "Pro" pill (lock icon on Free workspaces, crown when covered). "Create your own" is a dashed card with a bobbing gradient icon. The Design step has an icon grid (12), color swatches (8 gradients), match-mode and reveal cards, rules textarea and a "save as template" switch; the ticket preview takes the chosen gradient, icon and rules live. Saved designs show as gradient pills above the grid. Keyboard focus = gold outline; selection = red border.
