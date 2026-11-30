@@ -167,7 +167,29 @@ function parseVercelInspectStatus(output: string): "ready" | "error" | "building
   return "building";
 }
 
-async function vercelProdDeploy(extraArgs: string[]) {
+const NETWORK_ERROR = /fetch failed|ECONNRESET|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|socket hang up|UND_ERR|network/i;
+
+/**
+ * `vercel --prod`, retried when the connection drops BEFORE a deployment exists (no *.vercel.app URL printed yet,
+ * typically "fetch failed" right after "Uploading"). Safe: uploads are content-addressed (a retry only sends what
+ * Vercel still lacks) and nothing was created, so a retry can't double-deploy. Drops AFTER creation are followed
+ * with `vercel inspect` inside vercelProdDeployOnce.
+ */
+async function vercelProdDeploy(extraArgs: string[], attempts = 3) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await vercelProdDeployOnce(extraArgs);
+    } catch (e) {
+      const err = e as Error & { retryable?: boolean };
+      if (!err.retryable || attempt >= attempts) throw err;
+      const wait = attempt * 10;
+      console.log(`\n🔁 The connection to Vercel dropped before the deployment was created (attempt ${attempt}/${attempts}). Retrying in ${wait}s…`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+  }
+}
+
+async function vercelProdDeployOnce(extraArgs: string[]) {
   let output = "";
   const code = await new Promise<number | null>((resolve, reject) => {
     const child = spawn("npx", ["vercel", "--prod", ...extraArgs], { stdio: ["inherit", "pipe", "pipe"], shell: false, env: process.env });
@@ -184,8 +206,11 @@ async function vercelProdDeploy(extraArgs: string[]) {
   });
   if (code === 0) return;
   const url = parseVercelDeploymentUrl(output);
-  if (!url || !/fetch failed|ECONNRESET|ETIMEDOUT|socket hang up|network/i.test(output)) {
-    throw new Error(`npx vercel --prod failed with exit code ${code ?? "unknown"}`);
+  if (!url || !NETWORK_ERROR.test(output)) {
+    const err = new Error(`npx vercel --prod failed with exit code ${code ?? "unknown"}`) as Error & { retryable?: boolean };
+    // Network drop before any deployment existed → nothing to follow, safe to retry the whole command.
+    err.retryable = !url && NETWORK_ERROR.test(output);
+    throw err;
   }
   console.log(`\n⏳ The Vercel CLI lost its connection, but the deployment was created. Following it: ${url}`);
   const deadline = Date.now() + 25 * 60_000;
