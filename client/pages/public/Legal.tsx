@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Markdown from "react-markdown";
 import { Brand } from "@/components/kit";
+import PublicFooter from "@/components/PublicFooter";
 import LanguageToggle from "@/components/LanguageToggle";
 import privacyEn from "@/content/legal/privacy.en.md?raw";
 import privacyEs from "@/content/legal/privacy.es.md?raw";
@@ -42,18 +43,10 @@ export default function Legal({ doc }: { doc: "privacy" | "terms" }) {
           {md}
         </Markdown>
       </article>
-      <LegalFooter />
+      <PublicFooter />
     </div>
   );
 }
 
-export function LegalFooter() {
-  const { t } = useTranslation();
-  return (
-    <footer className="qs-landing-foot">
-      <Brand compact /> <span>© {new Date().getFullYear()} QuickSanta · Disrupting Labs</span>
-      <Link to="/privacy">{t("legal.privacy")}</Link>
-      <Link to="/terms">{t("legal.terms")}</Link>
-    </footer>
-  );
-}
+/** Kept for existing imports; the footer lives in components/PublicFooter (no Markdown in the home bundle). */
+export { default as LegalFooter } from "@/components/PublicFooter";

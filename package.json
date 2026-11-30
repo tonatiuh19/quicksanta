@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr client/entry-server.tsx --outDir dist-ssr --emptyOutDir && tsx scripts/prerender.ts",
     "preview": "vite preview",
     "test": "vitest --run --project unit --project ui",
     "test:unit": "vitest --run --project unit",
@@ -21,7 +21,8 @@
     "format.fix": "prettier --write .",
     "e2e:stripe": "npx tsx scripts/stripe-e2e.ts",
     "e2e:browser": "playwright test",
-    "audit:mobile": "playwright test e2e/mobile-audit.spec.ts --project mobile"
+    "audit:mobile": "playwright test e2e/mobile-audit.spec.ts --project mobile",
+    "og:image": "node scripts/og/render.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",

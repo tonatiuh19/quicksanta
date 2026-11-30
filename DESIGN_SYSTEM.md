@@ -79,6 +79,13 @@ Service cards: Pro-only cards carry a red→gold "Pro" pill (lock icon on Free w
 - Panel layers: animated fallback scene (snow + floating gift icons) → looping muted video (`VITE_AUTH_VIDEO_URL`, default `disruptinglabs.com/data/quicksanta/assets/videos/login.mp4`, fades in at 32% only once playing; removed on error) → gradient shade + glow orbs → content (gold badge, two-tone headline from `landing.title1/2`, lead, 3 icon features, 3 fact tiles). Staggered fade-up; everything static under `prefers-reduced-motion` (and no video).
 - True facts only: no invented stats, ratings or testimonials until real ones exist.
 
+## Guides, 404 and share image
+
+- Guides (`/guides`, `/guides/:slug`) use the legal-page chrome (`.qs-legal` article) + breadcrumb, a primary CTA button from the Markdown's `/start…` link, and "More guides". Index: card grid (`.qs-guide-list`, 3-line excerpt).
+- Not found (`.qs-notfound`): compass icon, short copy, Home + Guides buttons. Served with a real HTTP 404.
+- Public footer (`components/PublicFooter.tsx`): Guides · Privacy · Terms (kept tiny — it ships in the home bundle).
+- Share image `public/og-image.png`: dark red gradient, logo, "Gift exchanges, made magical." (gold gradient second line), tagline, three chips, quicksanta.com.
+
 ## Drafts
 
 - `DraftCard` (`client/components/DraftCard.tsx`, `.qs-draft`): a ticket with a coloured stub (service icon; custom designs use their own gradient via `--draft-accent`), a gold "Draft" pill, the exchange name (or "Untitled exchange"), people count, next step, relative "Edited …" time, where it is saved + days left, and a `ProgressRing` (`.qs-ring`, share of steps done).

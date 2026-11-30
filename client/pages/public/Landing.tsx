@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Brand } from "@/components/kit";
 import LanguageToggle from "@/components/LanguageToggle";
+import PublicFooter from "@/components/PublicFooter";
 import { CustomShowcase, EnterpriseContact, InviteShowcase, JoinCodeStrip } from "@/components/landing/LandingSections";
 
 const DEMO_PEOPLE = ["Ana", "Bruno", "Carla", "Diego", "Elena", "Fer"];
@@ -163,6 +164,9 @@ export default function Landing() {
           <a href="#pricing" className="qs-nav-anchor">
             {t("landing.nav.pricing")}
           </a>
+          <Link to="/guides" className="qs-nav-anchor">
+            {t("guides.nav")}
+          </Link>
           <Link to="/join" className="qs-nav-anchor">
             {t("landing.nav.haveCode")}
           </Link>
@@ -341,11 +345,7 @@ export default function Landing() {
         }}
       />
 
-      <footer className="qs-landing-foot">
-        <Brand compact /> <span>© {new Date().getFullYear()} QuickSanta · Disrupting Labs</span>
-        <Link to="/privacy">{t("legal.privacy")}</Link>
-        <Link to="/terms">{t("legal.terms")}</Link>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }

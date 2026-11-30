@@ -1220,5 +1220,19 @@
         "label": "languages"
       }
     }
+  },
+  "guides": {
+    "nav": "Guides",
+    "kicker": "Guides",
+    "title": "Gift exchange guides",
+    "sub": "Rules, tips and ideas to run a Secret Santa or white elephant that everyone enjoys.",
+    "read": "Read the guide",
+    "more": "More guides",
+    "breadcrumb": "Breadcrumb"
+  },
+  "notFound": {
+    "title": "We couldn't find that page",
+    "body": "The link may be old or mistyped. Let's get you back to the gifts.",
+    "home": "Go to home"
   }
 }

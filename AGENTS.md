@@ -90,6 +90,15 @@ npm run db:migrate      # applies database/migrations/*.sql in order, ledger in 
 git gate (main, synced, no secrets) → api-inline → typecheck → tests → prod env check (`vercel env ls`) → version prompt
 (terminal or Telegram) → `vercel --prod` → stamp `system_settings.app_version` → git tag → release notes (Slack).
 
+## SEO
+
+- **Source of truth:** `client/seo/pages.ts` (`SEO_PAGES`): every public page's title (25–70 chars), description (70–170), sitemap hints and JSON-LD (Organization, WebSite, SoftwareApplication with Free/Pro offers, FAQPage from `landing.faq`, Article + BreadcrumbList for guides). English is the indexed language (one URL per page; the ES toggle is client-side).
+- **Prerender:** `npm run build` = `vite build` → SSR build of `client/entry-server.tsx` → `scripts/prerender.ts`, which writes real HTML per public page (`dist/<path>/index.html`, head between `<!--seo:start/end-->`, body into `<!--app-html-->`), `dist/app.html` (SPA shell, `noindex`), `dist/404.html`, `sitemap.xml`, `robots.txt`.
+- **Routing (`vercel.json`):** public pages → their HTML; `/app|/admin|/login|/start|/join|/j` → `app.html` + `X-Robots-Tag: noindex`; anything else → `404.html` with HTTP 404 (no soft 404s). `client/seo/seo.spec.tsx` keeps routes, pages and guides in sync.
+- **Runtime:** `SeoHead` updates title/description/canonical/OG/robots on client navigation.
+- **Adding a public page:** add it to `SEO_PAGES`, render it in `entry-server.tsx`, add its route to `vercel.json` (tests fail otherwise). Guides: Markdown in `client/content/guides/<slug>.{en,es}.md` + slug in `GUIDES` + the guides regex in `vercel.json`.
+- Share image: `public/og-image.png` (1200×630), regenerate with `npm run og:image` from `scripts/og/og-image.html`.
+
 ## Frontend
 
 - `client/App.tsx` routes: `/`, `/login`, `/start`, `/join/:token`, `/app/*` (AppLayout), `/admin/*` (AdminLayout). Portals are lazy-loaded.

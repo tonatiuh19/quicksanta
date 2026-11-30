@@ -1220,5 +1220,19 @@
         "label": "idiomas"
       }
     }
+  },
+  "guides": {
+    "nav": "Guías",
+    "kicker": "Guías",
+    "title": "Guías de intercambio de regalos",
+    "sub": "Reglas, consejos e ideas para un amigo secreto o elefante blanco que todos disfruten.",
+    "read": "Leer la guía",
+    "more": "Más guías",
+    "breadcrumb": "Ruta de navegación"
+  },
+  "notFound": {
+    "title": "No encontramos esa página",
+    "body": "Puede que el enlace sea viejo o tenga un error. Volvamos a los regalos.",
+    "home": "Ir al inicio"
   }
 }

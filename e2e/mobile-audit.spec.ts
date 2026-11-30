@@ -49,6 +49,12 @@ test("public screens", async ({ page }) => {
   await shot(page, "05-join-code-unknown");
   await page.goto("/#contact");
   await shot(page, "06-contact-sales");
+  await page.goto("/guides");
+  await shot(page, "07-guides");
+  await page.goto("/guides/office-gift-exchange");
+  await shot(page, "08-guide");
+  await page.goto("/this-page-does-not-exist");
+  await shot(page, "09-not-found");
 });
 
 test("wizard every step", async ({ page, context }) => {

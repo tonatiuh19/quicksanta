@@ -5,11 +5,15 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchEventTypes } from "@/store/slices/catalogSlice";
 import Landing from "@/pages/public/Landing";
 import Login from "@/pages/auth/Login";
+import NotFound from "@/pages/public/NotFound";
+import SeoHead from "@/seo/SeoHead";
 
 // Route-level code splitting: public pages stay in the main chunk, portals load on demand.
 // lazyImport: a chunk missing after a deploy (stale tab) reloads the page once instead of a blank screen.
 const Wizard = lazy(lazyImport(() => import("@/pages/public/Wizard")));
 const Legal = lazy(lazyImport(() => import("@/pages/public/Legal")));
+const GuidesIndex = lazy(lazyImport(() => import("@/pages/public/Guides").then((m) => ({ default: m.GuidesIndex }))));
+const GuidePage = lazy(lazyImport(() => import("@/pages/public/Guides")));
 const Join = lazy(lazyImport(() => import("@/pages/public/Join")));
 const JoinCode = lazy(lazyImport(() => import("@/pages/public/JoinCode")));
 const AppLayout = lazy(lazyImport(() => import("@/pages/app/AppLayout")));
@@ -53,6 +57,8 @@ export function AppRoutes() {
         <Route path="/j/:code" element={<JoinCode />} />
         <Route path="/privacy" element={<Legal doc="privacy" />} />
         <Route path="/terms" element={<Legal doc="terms" />} />
+        <Route path="/guides" element={<GuidesIndex />} />
+        <Route path="/guides/:slug" element={<GuidePage />} />
         <Route path="/app" element={<AppLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="events" element={<Events />} />
@@ -78,7 +84,7 @@ export function AppRoutes() {
           <Route path="settings" element={<AdminSettings />} />
           <Route path="profile" element={<Profile />} />
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
   );
@@ -87,6 +93,7 @@ export function AppRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
+      <SeoHead />
       <AppRoutes />
     </BrowserRouter>
   );

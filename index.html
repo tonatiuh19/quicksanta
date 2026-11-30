@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>QuickSanta · Gift exchanges made magical</title>
-    <meta name="description" content="Run Secret Santa, white elephant and creative gift exchanges in minutes. Passwordless, private, fair draws." />
+    <!--seo:start-->
+    <title>QuickSanta</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <!--seo:end-->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -12,10 +14,16 @@
     <meta name="theme-color" content="#b91c1c" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Non-blocking web font (Core Web Vitals): fetch early, apply when ready; system font until then. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <meta name="application-name" content="QuickSanta" />
+    <meta name="apple-mobile-web-app-title" content="QuickSanta" />
+    <meta name="format-detection" content="telephone=no" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/client/main.tsx"></script>
   </body>
 </html>
