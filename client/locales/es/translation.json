@@ -347,7 +347,9 @@
     "startWizard": "Crea un intercambio",
     "emailPh": "tu@correo.com",
     "haveCode": "¿Tienes un código?",
-    "joinWithCode": "Únete a un intercambio"
+    "joinWithCode": "Únete a un intercambio",
+    "splitTitle": "Inicia sesión o crea tu cuenta",
+    "splitSub": "Escribe tu correo y te enviaremos un código de 6 dígitos. ¿Eres nuevo? Tu cuenta se crea automáticamente."
   },
   "shell": {
     "menu": "Menú",
@@ -1194,5 +1196,29 @@
     "updatedBody": "Hay una versión nueva. Recarga para continuar; no se pierde nada de lo que guardaste.",
     "reload": "Recargar",
     "home": "Ir al inicio"
+  },
+  "authPanel": {
+    "aria": "Sobre QuickSanta",
+    "badge": "Gratis · Sin contraseñas",
+    "lead": "Amigo secreto, elefante blanco, intercambio de libros y más. Invita a tu gente, define las reglas y deja que QuickSanta haga un sorteo justo y privado.",
+    "features": {
+      "fair": "Sorteos justos y privados (parejas separadas)",
+      "invite": "Invita con un enlace, código o QR",
+      "languages": "En español e inglés"
+    },
+    "facts": {
+      "free": {
+        "value": "Gratis",
+        "label": "hasta 20 personas"
+      },
+      "setup": {
+        "value": "60 s",
+        "label": "para crearlo"
+      },
+      "langs": {
+        "value": "ES · EN",
+        "label": "idiomas"
+      }
+    }
   }
 }

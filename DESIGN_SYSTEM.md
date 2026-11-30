@@ -73,6 +73,12 @@ Service cards: Pro-only cards carry a red→gold "Pro" pill (lock icon on Free w
 - Enterprise "Contact sales" opens a modal form (focus starts on the first field; honeypot `.qs-hp` off-screen). Leads in Command Center use colored status selects (`.qs-lead-status.is-*`).
 - Under 860px showcases stack (copy first, then the visual); under 560px points go single-column and the phone shrinks.
 
+## Sign in (/login)
+
+- Split screen ≥1024px: form left (existing cream gradient + `OtpAuthCard`, title "Sign in or create your account" — one smart flow, new accounts are created by the code), brand panel right (`client/components/auth/AuthBrandPanel.tsx`, `.qs-ab`, sticky full height, dark #1a0b0b). Phones: the single centered card only, nothing downloaded for the panel.
+- Panel layers: animated fallback scene (snow + floating gift icons) → looping muted video (`VITE_AUTH_VIDEO_URL`, default `disruptinglabs.com/data/quicksanta/assets/videos/login.mp4`, fades in at 32% only once playing; removed on error) → gradient shade + glow orbs → content (gold badge, two-tone headline from `landing.title1/2`, lead, 3 icon features, 3 fact tiles). Staggered fade-up; everything static under `prefers-reduced-motion` (and no video).
+- True facts only: no invented stats, ratings or testimonials until real ones exist.
+
 ## Drafts
 
 - `DraftCard` (`client/components/DraftCard.tsx`, `.qs-draft`): a ticket with a coloured stub (service icon; custom designs use their own gradient via `--draft-accent`), a gold "Draft" pill, the exchange name (or "Untitled exchange"), people count, next step, relative "Edited …" time, where it is saved + days left, and a `ProgressRing` (`.qs-ring`, share of steps done).

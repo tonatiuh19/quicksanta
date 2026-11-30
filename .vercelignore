@@ -1,0 +1,11 @@
+# Local-only output: never upload to Vercel (keeps `vercel --prod` uploads small and fast).
+# Everything the build needs (client/, api/, shared/, database/, public/, configs, package files) is still uploaded.
+test-results/
+playwright-report/
+blob-report/
+coverage/
+.playwright/
+*.log
+.env
+.env.*
+!.env.example

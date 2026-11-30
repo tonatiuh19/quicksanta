@@ -347,7 +347,9 @@
     "startWizard": "Start an exchange",
     "emailPh": "you@example.com",
     "haveCode": "Have a code?",
-    "joinWithCode": "Join an exchange"
+    "joinWithCode": "Join an exchange",
+    "splitTitle": "Sign in or create your account",
+    "splitSub": "Enter your email and we'll send you a 6-digit code. New here? Your account is created automatically."
   },
   "shell": {
     "menu": "Menu",
@@ -1194,5 +1196,29 @@
     "updatedBody": "A new version is live. Reload to keep going; nothing you saved is lost.",
     "reload": "Reload",
     "home": "Go to home"
+  },
+  "authPanel": {
+    "aria": "About QuickSanta",
+    "badge": "Free · No passwords",
+    "lead": "Secret Santa, white elephant, book swaps and more. Invite your people, set the rules, and let QuickSanta run a fair, private draw.",
+    "features": {
+      "fair": "Fair, private draws (couples kept apart)",
+      "invite": "Invite with one link, code or QR",
+      "languages": "In English and Spanish"
+    },
+    "facts": {
+      "free": {
+        "value": "Free",
+        "label": "up to 20 people"
+      },
+      "setup": {
+        "value": "60 s",
+        "label": "to set up"
+      },
+      "langs": {
+        "value": "EN · ES",
+        "label": "languages"
+      }
+    }
   }
 }
