@@ -34,11 +34,18 @@
       "continue": true
     },
     {
+      "src": "/videos/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000"
+      },
+      "continue": true
+    },
+    {
       "src": "/api/(.*)",
       "dest": "/api/index.ts"
     },
     {
-      "src": "/(.*\\.(js|css|json|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp|avif|txt|xml|webmanifest))",
+      "src": "/(.*\\.(js|css|json|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|webp|avif|txt|xml|webmanifest|mp4|webm))",
       "dest": "/$1"
     },
     {

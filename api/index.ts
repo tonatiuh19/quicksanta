@@ -559,7 +559,7 @@ ${e.kicker ? `<p style="margin:0 0 8px;font:700 11px/1.4 ${EMAIL_FONT};letter-sp
 ${e.blocks.map(blockHtml).join("\n")}
 ${e.cta ? `${emailButton(e.cta.href, e.cta.label)}<p class="qs-muted" style="margin:18px 0 0;font:12px/1.5 ${EMAIL_FONT};color:#8a8079">${fallback}<br><a href="${esc(e.cta.href)}" style="color:#8a8079;word-break:break-all">${esc(e.cta.href)}</a></p>` : ""}
 </td></tr>
-<tr><td class="qs-muted" style="padding:20px 10px 0;font:12px/1.7 ${EMAIL_FONT};color:#8a8079">${esc(e.reason)}<br>${help} <a href="mailto:alex@disruptinglabs.com" style="color:#8a8079">alex@disruptinglabs.com</a> · <a href="${esc(app)}/privacy" style="color:#8a8079">${privacy}</a><br>QuickSanta · Disrupting Labs · México</td></tr>
+<tr><td class="qs-muted" style="padding:20px 10px 0;font:12px/1.7 ${EMAIL_FONT};color:#8a8079">${esc(e.reason)}<br>${help} <a href="mailto:hello@quicksanta.com" style="color:#8a8079">hello@quicksanta.com</a> · <a href="${esc(app)}/privacy" style="color:#8a8079">${privacy}</a><br>QuickSanta · Gomez Framework · México</td></tr>
 </table></td></tr></table></body></html>`;
   const text = [
     e.title,
@@ -568,8 +568,8 @@ ${e.cta ? `${emailButton(e.cta.href, e.cta.label)}<p class="qs-muted" style="mar
     ...(e.cta ? [`${e.cta.label}: ${e.cta.href}`, ""] : []),
     "—",
     e.reason,
-    `${help} alex@disruptinglabs.com`,
-    "QuickSanta · Disrupting Labs · México",
+    `${help} hello@quicksanta.com`,
+    "QuickSanta · Gomez Framework · México",
   ].join("\n");
   return { subject: e.subject, html, text };
 }

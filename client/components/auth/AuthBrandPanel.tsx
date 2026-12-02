@@ -8,7 +8,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { CheckCircle2, Gift, Languages, Link2, Shuffle, Sparkles } from "lucide-react";
 
-export const AUTH_VIDEO_URL = String(import.meta.env.VITE_AUTH_VIDEO_URL || "https://disruptinglabs.com/data/quicksanta/assets/videos/login.mp4");
+export const AUTH_VIDEO_URL = String(import.meta.env.VITE_AUTH_VIDEO_URL || "/videos/login.mp4");
 
 function useDesktopMotion() {
   const [ok, setOk] = useState(false);

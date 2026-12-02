@@ -7,7 +7,7 @@ export default function PublicFooter() {
   const { t } = useTranslation();
   return (
     <footer className="qs-landing-foot">
-      <Brand compact /> <span>© {new Date().getFullYear()} QuickSanta · Disrupting Labs</span>
+      <Brand compact /> <span>© {new Date().getFullYear()} QuickSanta · Gomez Framework</span>
       <Link to="/guides">{t("guides.nav")}</Link>
       <Link to="/privacy">{t("legal.privacy")}</Link>
       <Link to="/terms">{t("legal.terms")}</Link>

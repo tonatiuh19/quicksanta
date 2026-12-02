@@ -76,7 +76,7 @@ Service cards: Pro-only cards carry a red→gold "Pro" pill (lock icon on Free w
 ## Sign in (/login)
 
 - Split screen ≥1024px: form left (existing cream gradient + `OtpAuthCard`, title "Sign in or create your account" — one smart flow, new accounts are created by the code), brand panel right (`client/components/auth/AuthBrandPanel.tsx`, `.qs-ab`, sticky full height, dark #1a0b0b). Phones: the single centered card only, nothing downloaded for the panel.
-- Panel layers: animated fallback scene (snow + floating gift icons) → looping muted video (`VITE_AUTH_VIDEO_URL`, default `disruptinglabs.com/data/quicksanta/assets/videos/login.mp4`, fades in at 32% only once playing; removed on error) → gradient shade + glow orbs → content (gold badge, two-tone headline from `landing.title1/2`, lead, 3 icon features, 3 fact tiles). Staggered fade-up; everything static under `prefers-reduced-motion` (and no video).
+- Panel layers: animated fallback scene (snow + floating gift icons) → looping muted video (`VITE_AUTH_VIDEO_URL`, default self-hosted `/videos/login.mp4` (`public/videos`, Mixkit #100601, 1280×720, ~3 MB), fades in at 32% only once playing; removed on error) → gradient shade + glow orbs → content (gold badge, two-tone headline from `landing.title1/2`, lead, 3 icon features, 3 fact tiles). Staggered fade-up; everything static under `prefers-reduced-motion` (and no video).
 - True facts only: no invented stats, ratings or testimonials until real ones exist.
 
 ## Guides, 404 and share image
@@ -102,7 +102,7 @@ Service cards: Pro-only cards carry a red→gold "Pro" pill (lock icon on Free w
 **Minimal & clean.** `renderEmail(lang, spec)` in `api/index.ts` builds HTML **and** plain text from one structured spec:
 `subject`, `preheader` (hidden inbox preview line), optional `kicker`, `title`, `blocks`, optional `cta`, `reason`.
 
-- Chrome: warm off-white page (#f6f4f1), logo image (`/icon-192.png`, 28px) + "QuickSanta" above a 560px white card (16px radius, 1px #ebe5de border, 36/40px padding; 28/22px under 600px). Footer: why you got it · help email · Privacy · "QuickSanta · Disrupting Labs · México".
+- Chrome: warm off-white page (#f6f4f1), logo image (`/icon-192.png`, 28px) + "QuickSanta" above a 560px white card (16px radius, 1px #ebe5de border, 36/40px padding; 28/22px under 600px). Footer: why you got it · help email (hello@quicksanta.com) · Privacy · "QuickSanta · Gomez Framework · México".
 - Type: system font stack; h1 24px/700; body 15px/1.65 #3f3a36; muted #8a8079. One accent: #b91c1c.
 - Blocks: `p`, `details` (label/value rows in a soft box, empty rows dropped), `code` (34px monospace, spaced — OTP), `quote` (left rule, keeps line breaks), `note` (small muted), `html` (trusted only).
 - Button: bulletproof — VML roundrect for Outlook, padded link elsewhere — followed by "Button not working? Copy this link".

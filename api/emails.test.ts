@@ -33,7 +33,8 @@ describe("email layout", () => {
     expect(mail.html).toContain("v:roundrect"); // Outlook (VML) button
     expect(mail.html).toContain("¿El botón no funciona?"); // copy-the-link fallback
     expect(mail.html).toContain("/icon-192.png"); // real logo, not an emoji
-    expect(mail.html).toContain("Disrupting Labs");
+    expect(mail.html).toContain("Gomez Framework");
+    expect(mail.html).toContain("mailto:hello@quicksanta.com");
     expect(mail.html).not.toMatch(/Vacío|Cero/); // empty detail rows are dropped
   });
   it("plain text mirrors the content: title, blocks, CTA URL, reason", () => {

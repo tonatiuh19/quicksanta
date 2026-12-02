@@ -1,8 +1,8 @@
 # Terms of Service
 
-_Last updated: November 26, 2026_
+_Last updated: December 1, 2026_
 
-These Terms govern your use of **QuickSanta** (quicksanta.com), operated by **Disrupting Labs** ("we", "us"). By creating an account, joining an exchange or subscribing, you agree to these Terms and to our [Privacy Policy](/privacy).
+These Terms govern your use of **QuickSanta** (quicksanta.com), operated by **Gomez Framework** ("we", "us"). By creating an account, joining an exchange or subscribing, you agree to these Terms and to our [Privacy Policy](/privacy).
 
 ## 1. The service
 
@@ -60,4 +60,4 @@ These Terms are governed by the laws of the United Mexican States. Any dispute w
 
 ## 12. Contact
 
-Disrupting Labs · [alex@disruptinglabs.com](mailto:alex@disruptinglabs.com)
+Gomez Framework · [hello@quicksanta.com](mailto:hello@quicksanta.com)

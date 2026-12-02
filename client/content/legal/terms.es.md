@@ -1,8 +1,8 @@
 # Términos y Condiciones
 
-_Última actualización: 26 de noviembre de 2026_
+_Última actualización: 1 de diciembre de 2026_
 
-Estos Términos regulan el uso de **QuickSanta** (quicksanta.com), operado por **Disrupting Labs** ("nosotros"). Al crear una cuenta, unirte a un intercambio o suscribirte, aceptas estos Términos y nuestro [Aviso de Privacidad](/privacy).
+Estos Términos regulan el uso de **QuickSanta** (quicksanta.com), operado por **Gomez Framework** ("nosotros"). Al crear una cuenta, unirte a un intercambio o suscribirte, aceptas estos Términos y nuestro [Aviso de Privacidad](/privacy).
 
 ## 1. El servicio
 
@@ -60,4 +60,4 @@ Estos Términos se rigen por las leyes de los Estados Unidos Mexicanos. Cualquie
 
 ## 12. Contacto
 
-Disrupting Labs · [alex@disruptinglabs.com](mailto:alex@disruptinglabs.com)
+Gomez Framework · [hello@quicksanta.com](mailto:hello@quicksanta.com)

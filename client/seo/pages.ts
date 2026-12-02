@@ -27,10 +27,10 @@ export interface SeoPage {
 const ORG = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#org`,
-  name: "Disrupting Labs",
+  name: "Gomez Framework",
   url: SITE_URL,
   logo: `${SITE_URL}/icon-512.png`,
-  email: "alex@disruptinglabs.com",
+  email: "hello@quicksanta.com",
   address: { "@type": "PostalAddress", addressCountry: "MX" },
 };
 
@@ -132,7 +132,7 @@ export const SEO_PAGES: SeoPage[] = [
       ],
     }),
   ),
-  { path: "/privacy", title: "Privacy Policy · QuickSanta", description: "How QuickSanta (Disrupting Labs) collects, uses and protects personal data under Mexico's LFPDPPP.", priority: 0.3, changefreq: "yearly" },
+  { path: "/privacy", title: "Privacy Policy · QuickSanta", description: "How QuickSanta (Gomez Framework) collects, uses and protects personal data under Mexico's LFPDPPP.", priority: 0.3, changefreq: "yearly" },
   { path: "/terms", title: "Terms of Service · QuickSanta", description: "The terms for using QuickSanta: accounts, plans, Pro billing, cancellation and acceptable use.", priority: 0.3, changefreq: "yearly" },
 ];
 

@@ -1,5 +1,5 @@
 /**
- * Deploy test dashboard (terminal): Disrupting Labs logo, then a live panel pinned to the bottom with the
+ * Deploy test dashboard (terminal): Gomez Framework logo, then a live panel pinned to the bottom with the
  * overall bar, files / tests / speed, an ETA learned from previous runs, every file running now (its own bar,
  * test count, time and current test), the slowest tests, the last failure and a fun status line.
  * Test results stream above the panel. Used by `npm run deploy:prod` on a terminal; `npm test` keeps the default.
@@ -24,7 +24,7 @@ const c = {
   bold: esc("1"),
 };
 
-/** Violet → cyan across a width (the Disrupting Labs gradient). */
+/** Violet → cyan across a width (the Gomez Framework gradient). */
 const grad = (i: number, n: number) => {
   const t = n <= 1 ? 0 : i / (n - 1);
   return rgb(Math.round(170 + (80 - 170) * t), Math.round(120 + (220 - 120) * t), 255);
@@ -56,7 +56,7 @@ function logoLines(word: string): string[] {
 
 function printLogo(cols: number, subtitle: string) {
   const wide = cols >= 92;
-  const blocks = wide ? [logoLines("DISRUPTING LABS")] : [logoLines("DISRUPTING"), logoLines("LABS")];
+  const blocks = wide ? [logoLines("GOMEZ FRAMEWORK")] : [logoLines("GOMEZ"), logoLines("FRAMEWORK")];
   process.stdout.write("\n");
   for (const b of blocks) process.stdout.write(b.map((l) => `  ${l}`).join("\n") + "\n\n");
   process.stdout.write(`  ${c.gray("─".repeat(Math.min(cols - 4, wide ? 88 : 60)))}\n  ${subtitle}\n\n`);
@@ -356,7 +356,7 @@ export default class DashboardReporter implements Reporter {
     const L = c.gray("│");
 
     const lines: string[] = [];
-    const title = ` ${c.bold(c.cyan("DISRUPTING LABS"))} ${c.gray("·")} ${c.bold("test dashboard")} `;
+    const title = ` ${c.bold(c.cyan("GOMEZ FRAMEWORK"))} ${c.gray("·")} ${c.bold("test dashboard")} `;
     lines.push(c.gray("╭─") + title + c.gray("─".repeat(Math.max(2, cols - width(title) - 3))));
     const big = Math.max(16, Math.min(46, cols - 52));
     lines.push(`${L} ${spin} ${bar(ratio, big, this.frame)} ${c.bold(`${(ratio * 100).toFixed(1).padStart(5)}%`)}  ${c.gray(`${this.done.size}/${this.specs.length} files`)}`);

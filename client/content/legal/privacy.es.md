@@ -1,10 +1,10 @@
 # Aviso de Privacidad
 
-_Última actualización: 26 de noviembre de 2026_
+_Última actualización: 1 de diciembre de 2026_
 
-Este Aviso de Privacidad explica cómo **Disrupting Labs** ("nosotros"), operador de **QuickSanta** (quicksanta.com), recaba y usa datos personales, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.
+Este Aviso de Privacidad explica cómo **Gomez Framework** ("nosotros"), operador de **QuickSanta** (quicksanta.com), recaba y usa datos personales, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.
 
-**Responsable:** Disrupting Labs · Contacto: [alex@disruptinglabs.com](mailto:alex@disruptinglabs.com)
+**Responsable:** Gomez Framework · Contacto: [hello@quicksanta.com](mailto:hello@quicksanta.com)
 
 ## 1. Datos que recabamos
 
@@ -52,7 +52,7 @@ Conservamos los datos de cuenta e intercambios mientras tu cuenta o espacio est�
 
 ## 7. Derechos ARCO
 
-Puedes **Acceder**, **Rectificar**, **Cancelar** u **Oponerte** al tratamiento de tus datos, y revocar tu consentimiento, escribiendo a [alex@disruptinglabs.com](mailto:alex@disruptinglabs.com) con tu nombre, el correo que usas en QuickSanta y la descripción de tu solicitud. Responderemos en un plazo máximo de 20 días hábiles. También puedes acudir a la autoridad de protección de datos en México si consideras que se vulneraron tus derechos.
+Puedes **Acceder**, **Rectificar**, **Cancelar** u **Oponerte** al tratamiento de tus datos, y revocar tu consentimiento, escribiendo a [hello@quicksanta.com](mailto:hello@quicksanta.com) con tu nombre, el correo que usas en QuickSanta y la descripción de tu solicitud. Responderemos en un plazo máximo de 20 días hábiles. También puedes acudir a la autoridad de protección de datos en México si consideras que se vulneraron tus derechos.
 
 ## 8. Menores de edad
 

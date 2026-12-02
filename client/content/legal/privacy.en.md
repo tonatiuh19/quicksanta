@@ -1,10 +1,10 @@
 # Privacy Policy
 
-_Last updated: November 26, 2026_
+_Last updated: December 1, 2026_
 
-This Privacy Policy (Aviso de Privacidad) explains how **Disrupting Labs** ("we", "us"), operator of **QuickSanta** (quicksanta.com), collects and uses personal data, in accordance with Mexico's Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP) and its regulations.
+This Privacy Policy (Aviso de Privacidad) explains how **Gomez Framework** ("we", "us"), operator of **QuickSanta** (quicksanta.com), collects and uses personal data, in accordance with Mexico's Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP) and its regulations.
 
-**Data controller:** Disrupting Labs · Contact: [alex@disruptinglabs.com](mailto:alex@disruptinglabs.com)
+**Data controller:** Gomez Framework · Contact: [hello@quicksanta.com](mailto:hello@quicksanta.com)
 
 ## 1. Data we collect
 
@@ -52,7 +52,7 @@ We keep account and exchange data while your account or workspace is active. Sig
 
 ## 7. Your ARCO rights
 
-You may **Access**, **Rectify**, **Cancel** (delete) or **Object** to the processing of your personal data, and revoke your consent, by emailing [alex@disruptinglabs.com](mailto:alex@disruptinglabs.com) with your name, the email you use on QuickSanta, and a description of your request. We will reply within 20 business days. You may also contact Mexico's data protection authority if you believe your rights were infringed.
+You may **Access**, **Rectify**, **Cancel** (delete) or **Object** to the processing of your personal data, and revoke your consent, by emailing [hello@quicksanta.com](mailto:hello@quicksanta.com) with your name, the email you use on QuickSanta, and a description of your request. We will reply within 20 business days. You may also contact Mexico's data protection authority if you believe your rights were infringed.
 
 ## 8. Children
 
